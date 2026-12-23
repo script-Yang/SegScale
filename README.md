@@ -1,5 +1,4 @@
-<h1 align="center">SegScale</h1>
-<p align="center"><strong>Exploring Scaling Laws for Generalizable Medical Image Segmentation</strong></p>
+<h1 align="center">SegScale: Exploring Scaling Laws<br>for Generalizable Medical Image Segmentation</h1>
 
 <p align="center">
   <img src="https://img.shields.io/badge/Paper-Coming_soon-777777" alt="Paper: Coming soon">
