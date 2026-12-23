@@ -187,7 +187,8 @@ NNODES=3 RAY_ADDRESS="$HEAD_IP:6379" bash rl/train.sh \
 @misc{yang2026segscale,
   title  = {{SegScale}: Exploring Scaling Laws for Generalizable Medical Image Segmentation},
   author = {Yang, Sicheng and Wang, Hongqiu and Zhou, Haipeng and Song, Fei and
-            Xu, Jiashu and Tang, Rui and Zhu, Lei},
+            Xu, Jiashu and Tang, Rui and Bai, Long and Yang, Guang and
+            Navab, Nassir and Guo, Yike and Zhu, Lei},
   year   = {2026}
 }
 ```
