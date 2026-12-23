@@ -1,0 +1,9 @@
+# Linux / CUDA 13.0. Follow the README to install PyTorch and FlashAttention first.
+-r requirements.txt
+torch==2.11.0
+transformers==5.9.0
+verl[fsdp,vllm]==0.9.1
+ray[default]==2.59.0
+vllm==0.24.0
+flash-attn==2.8.3
+flash-linear-attention==0.5.2

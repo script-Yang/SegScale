@@ -1,0 +1,116 @@
+# The prompt and response share a 32,768-token training budget.
+data:
+  train_batch_size: 96
+  max_prompt_length: 4096
+  max_response_length: 28672
+  seed: 42
+  shuffle: true
+  filter_overlong_prompts: false
+  truncation: error
+  val_files: []
+  dataloader_num_workers: 4
+  apply_chat_template_kwargs:
+    enable_thinking: false
+  custom_cls:
+    path: pkg://rl.verl_adapter
+    name: SegScaleDataset
+
+algorithm:
+  adv_estimator: grpo
+  norm_adv_by_std_in_grpo: true
+  use_kl_in_reward: false
+
+actor_rollout_ref:
+  model:
+    enable_gradient_checkpointing: true
+    use_remove_padding: true
+    trust_remote_code: false
+    override_config:
+      attn_implementation: flash_attention_2
+  actor:
+    strategy: fsdp2
+    ppo_mini_batch_size: ${data.train_batch_size}
+    ppo_micro_batch_size_per_gpu: 2
+    ppo_epochs: 1
+    use_dynamic_bsz: true
+    ppo_max_token_len_per_gpu: 32768
+    use_torch_compile: false
+    clip_ratio: 0.2
+    clip_ratio_low: ${actor_rollout_ref.actor.clip_ratio}
+    clip_ratio_high: ${actor_rollout_ref.actor.clip_ratio}
+    use_kl_loss: true
+    kl_loss_type: low_var_kl
+    kl_loss_coef: 0.01
+    entropy_coeff: 0.0
+    checkpoint:
+      save_contents: [model, optimizer, extra, hf_model]
+      load_contents: [model, optimizer, extra]
+    optim:
+      optimizer: AdamW
+      lr: 1.0e-6
+      lr_scheduler_type: constant
+      lr_warmup_steps: 0
+      betas: [0.9, 0.999]
+      weight_decay: 0.01
+      clip_grad: 1.0
+    fsdp_config:
+      fsdp_size: 8
+      dtype: bfloat16
+      use_torch_compile: false
+  ref:
+    strategy: fsdp2
+    log_prob_micro_batch_size_per_gpu: 2
+    fsdp_config:
+      fsdp_size: 8
+      use_torch_compile: false
+      param_offload: false
+      offload_policy: false
+  rollout:
+    name: vllm
+    mode: async
+    n: 8
+    temperature: 1.0
+    do_sample: true
+    tensor_model_parallel_size: 4
+    log_prob_micro_batch_size_per_gpu: 2
+    gpu_memory_utilization: 0.45
+    max_model_len: 32768
+    max_num_batched_tokens: 32768
+    max_num_seqs: 128
+    enable_prefix_caching: false
+    agent:
+      num_workers: 8
+    engine_kwargs:
+      vllm:
+        async_scheduling: false
+        mm_encoder_attn_backend: FLASH_ATTN
+
+reward:
+  num_workers: 12
+  custom_reward_function:
+    path: pkg://rl.reward
+    name: compute_score
+  reward_manager:
+    source: importlib
+    name: SegScaleRewardManager
+    module:
+      path: pkg://rl.verl_adapter
+  reward_model:
+    enable: false
+    rollout:
+      name: vllm
+
+trainer:
+  use_v1: false
+  nnodes: 1
+  n_gpus_per_node: 8
+  total_epochs: 1
+  balance_batch: true
+  logger: [console]
+  project_name: SegScale
+  experiment_name: grpo
+  val_before_train: false
+  test_freq: -1
+  save_freq: 20
+  max_actor_ckpt_to_keep: 2
+  resume_mode: disable

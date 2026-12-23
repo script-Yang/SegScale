@@ -1,0 +1,5 @@
+# Shared CPU tools, data preparation and offline evaluation.
+numpy>=2.0
+opencv-python-headless>=4.9
+Pillow>=10
+PyYAML>=6

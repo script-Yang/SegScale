@@ -1,0 +1,37 @@
+# Local environments and Python caches
+.venv/
+venv/
+.env
+.env.*
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+*.log
+.DS_Store
+.idea/
+.vscode/
+
+# Local data, generated labels, predictions and model checkpoints
+/data/
+/datasets/
+/outputs/
+/checkpoints/
+/runs/
+/weights/
+/models/
+/wandb/
+*.jsonl
+*.jsonl.idx
+*.parquet
+*.safetensors
+*.ckpt
+*.pth
+*.pt
+*.bin
+*.dcm
+*.nii
+*.nii.gz
