@@ -1,7 +1,7 @@
 <h1 align="center">SegScale: Exploring Scaling Laws<br>for Generalizable Medical Image Segmentation</h1>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Paper-Coming_soon-777777" alt="Paper: Coming soon">
+  <a href="https://arxiv.org/abs/2612.39464"><img src="https://img.shields.io/badge/arXiv-2612.39464-b31b1b" alt="arXiv:2612.39464"></a>
   <a href="https://huggingface.co/yscript/SegScale"><img src="https://img.shields.io/badge/Hugging_Face-SegScale-FFD21E?logo=huggingface&amp;logoColor=FFD21E" alt="SegScale on Hugging Face"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/Code_License-Apache_2.0-2e8540" alt="Code license: Apache 2.0"></a>
   <a href="requirements-gpu.txt"><img src="https://img.shields.io/badge/PyTorch-2.11.0-ee4c2c" alt="PyTorch 2.11.0"></a>
@@ -185,11 +185,15 @@ NNODES=3 RAY_ADDRESS="$HEAD_IP:6379" bash rl/train.sh \
 
 ```bibtex
 @misc{yang2026segscale,
-  title  = {{SegScale}: Exploring Scaling Laws for Generalizable Medical Image Segmentation},
-  author = {Yang, Sicheng and Wang, Hongqiu and Zhou, Haipeng and Song, Fei and
-            Xu, Jiashu and Tang, Rui and Bai, Long and Yang, Guang and
-            Navab, Nassir and Guo, Yike and Zhu, Lei},
-  year   = {2026}
+  title         = {{SegScale}: Exploring Scaling Laws for Generalizable Medical Image Segmentation},
+  author        = {Yang, Sicheng and Wang, Hongqiu and Zhou, Haipeng and Song, Fei and
+                   Xu, Jiashu and Tang, Rui and Bai, Long and Yang, Guang and
+                   Navab, Nassir and Guo, Yike and Zhu, Lei},
+  year          = {2026},
+  eprint        = {2612.39464},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.CV},
+  url           = {https://arxiv.org/abs/2612.39464}
 }
 ```
 
